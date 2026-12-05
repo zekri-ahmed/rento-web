@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!--
+    Replaced by the value of `flutter build web --base-href`.
+  -->
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Rento — Location de matériel en Tunisie</title>
+  <meta name="description" content="Rento : louez du matériel près de chez vous en Tunisie. Sono, outillage, événements, agricole, BTP. Particuliers et boutiques, réservation simple, contact WhatsApp. كراء المعدات في تونس.">
+  <meta name="keywords" content="location matériel Tunisie, location sono, location outillage, location matériel événement, كراء معدات, كراء سونو, Rento">
+  <meta name="theme-color" content="#5B3CDD">
+
+  <!-- Share previews (WhatsApp, Facebook, Google) need absolute addresses. -->
+  <link rel="canonical" href="https://rento.ahmedzekri.me/">
+  <meta property="og:url" content="https://rento.ahmedzekri.me/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rento">
+  <meta property="og:locale" content="fr_TN">
+  <meta property="og:locale:alternate" content="ar_TN">
+  <meta property="og:title" content="Rento — Location de matériel en Tunisie">
+  <meta property="og:description" content="Sono, outillage, événements, agricole, BTP : louez près de chez vous, auprès de particuliers et de boutiques. كراء المعدات في تونس.">
+  <meta property="og:image" content="https://rento.ahmedzekri.me/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rento, location de matériel en Tunisie">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rento — Location de matériel en Tunisie">
+  <meta name="twitter:description" content="Sono, outillage, événements, agricole, BTP : louez près de chez vous en Tunisie.">
+  <meta name="twitter:image" content="https://rento.ahmedzekri.me/og-image.png">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Rento">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Search engines that do not run the app still get a short text. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Rento",
+    "url": "https://rento.ahmedzekri.me/",
+    "description": "Location de matériel en Tunisie : sono, outillage, événements, agricole, BTP.",
+    "inLanguage": ["fr", "ar"]
+  }
+  </script>
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #F6F7FB; }
+    #rento-splash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+      background: #F6F7FB;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      transition: opacity .35s ease;
+    }
+    #rento-splash.hide { opacity: 0; pointer-events: none; }
+    #rento-splash img {
+      width: 96px; height: 96px; border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(63, 39, 168, .28);
+      animation: rento-pop .6s cubic-bezier(.2, .9, .3, 1.3) both, rento-breathe 1.8s ease-in-out .6s infinite;
+    }
+    #rento-splash .name { font-size: 28px; font-weight: 800; color: #151827; letter-spacing: .2px; }
+    #rento-splash .tag { margin-top: -12px; font-size: 14px; color: #6B7085; }
+    #rento-splash .bar { width: 120px; height: 4px; border-radius: 4px; background: #E4E6EE; overflow: hidden; }
+    #rento-splash .bar::after {
+      content: ""; display: block; width: 40%; height: 100%; border-radius: 4px; background: #5B3CDD;
+      animation: rento-slide 1.1s ease-in-out infinite;
+    }
+    @keyframes rento-pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    @keyframes rento-breathe { 50% { transform: scale(1.05); } }
+    @keyframes rento-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    @media (prefers-reduced-motion: reduce) {
+      #rento-splash img, #rento-splash .bar::after { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="rento-splash" role="status" aria-label="Rento">
+    <img src="icons/logo-256.png" alt="Rento">
+    <div class="name">Rento</div>
+    <div class="tag">Location de matériel · كراء المعدات</div>
+    <div class="bar"></div>
+    <noscript>Activez JavaScript pour utiliser Rento.</noscript>
+  </div>
+  <script>
+    // The splash goes away when Flutter draws its first frame.
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('rento-splash');
+      if (!splash) return;
+      splash.classList.add('hide');
+      setTimeout(function () { splash.remove(); }, 400);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
